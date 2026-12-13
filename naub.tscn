@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bgqc7w5lvn715"]
+
+[ext_resource type="FontFile" uid="uid://ci0ame7kkeieg" path="res://tecnico_bold.ttf" id="1_huemy"]
+[ext_resource type="Script" uid="uid://dl6103cplyvx0" path="res://naub.gd" id="1_twdar"]
+[ext_resource type="Texture2D" uid="uid://cq3ad07a6m83c" path="res://iimages/fdfd.png" id="2_jm85k"]
+[ext_resource type="Texture2D" uid="uid://c1ykpgk3apftq" path="res://iimages/logo.png" id="3_d64lh"]
+[ext_resource type="AudioStream" uid="uid://c0irnltkl8mm8" path="res://mfggamejamsoneg.wav" id="5_tcjy0"]
+[ext_resource type="AudioStream" uid="uid://coc81ywnb7m88" path="res://Wind Sound FX.wav" id="6_laqaa"]
+[ext_resource type="AudioStream" uid="uid://bnogni8d7pcdh" path="res://jk.wav" id="7_6i0ps"]
+
+[sub_resource type="Theme" id="Theme_d64lh"]
+default_font = ExtResource("1_huemy")
+
+[node name="naub" type="Control" unique_id=573779913]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_d64lh")
+script = ExtResource("1_twdar")
+
+[node name="TextureRect" type="ColorRect" parent="." unique_id=1788562001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.5882353, 0.8117647, 1, 1)
+
+[node name="Button" type="Button" parent="." unique_id=556201982]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 579.0
+offset_top = 116.0
+offset_right = -512.0
+offset_bottom = -507.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "PLAY"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2036833562]
+position = Vector2(591, 395)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_jm85k")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=500938312]
+position = Vector2(155, 613)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_d64lh")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=183612613]
+position = Vector2(154, 152)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_d64lh")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=148661291]
+position = Vector2(1113, 149)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_d64lh")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1727916459]
+position = Vector2(1112, 53.000004)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_d64lh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1785290050]
+stream = ExtResource("5_tcjy0")
+volume_db = -1.0
+pitch_scale = 0.75
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1145287850]
+stream = ExtResource("6_laqaa")
+volume_db = -14.0
+autoplay = true
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=1935160975]
+stream = ExtResource("7_6i0ps")
+volume_db = -10.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

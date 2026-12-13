@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://b0070h26jjbqv"]
+
+[ext_resource type="Script" uid="uid://w3oniogrmsrd" path="res://playr.gd" id="1_j500u"]
+[ext_resource type="Texture2D" uid="uid://bo1uan2d6uvqw" path="res://iimages/mc.png" id="2_0bmsq"]
+[ext_resource type="Texture2D" uid="uid://8vb51s5qgj0i" path="res://iimages/mcwalk1.png" id="3_vnvfy"]
+[ext_resource type="Texture2D" uid="uid://dwcj1e4wae53c" path="res://iimages/mcwalk2.png" id="4_yiasc"]
+[ext_resource type="Texture2D" uid="uid://drfr1c0hytw4c" path="res://iimages/mc1.png" id="5_jug4w"]
+[ext_resource type="Texture2D" uid="uid://bha6l2nhkd04k" path="res://iimages/mc2.png" id="5_sv3je"]
+[ext_resource type="AudioStream" uid="uid://d3gv2auio676a" path="res://freesound_community-concrete-footsteps-1-626e5.wav" id="5_vnvfy"]
+[ext_resource type="Texture2D" uid="uid://ebj1owuvfa4p" path="res://iimages/mc22.png" id="6_pt7kt"]
+[ext_resource type="Texture2D" uid="uid://4hmesehmke27" path="res://iimages/tung.png" id="6_yiasc"]
+[ext_resource type="Texture2D" uid="uid://uv50lth3av47" path="res://iimages/mc222.png" id="7_7fd7j"]
+[ext_resource type="Texture2D" uid="uid://ceivagmlwrtq5" path="res://iimages/pancake.png" id="9_pt7kt"]
+[ext_resource type="FontFile" uid="uid://ci0ame7kkeieg" path="res://tecnico_bold.ttf" id="11_7fd7j"]
+[ext_resource type="Script" uid="uid://vnw4s334esys" path="res://control.gd" id="12_wk07p"]
+[ext_resource type="Texture2D" uid="uid://dm4gqptirpijj" path="res://iimages/bar0.png" id="14_3340a"]
+[ext_resource type="AudioStream" uid="uid://bnogni8d7pcdh" path="res://jk.wav" id="15_6vswv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(18.4, 21.999998)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0bmsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vnvfy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0bmsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yiasc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_sv3je")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pt7kt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_sv3je")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7fd7j")
+}],
+"loop": 1,
+"name": &"grab",
+"speed": 5.0
+}]
+
+[sub_resource type="Theme" id="Theme_pt7kt"]
+default_font = ExtResource("11_7fd7j")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7fd7j"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b1lj4"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_13qdw"]
+font_size = 30
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(20, 31.333334)
+
+[node name="Playr" type="CharacterBody2D" unique_id=775313872]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_j500u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1529646228]
+scale = Vector2(6, 6)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1721550990]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"grab"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=620040507]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_jug4w")
+
+[node name="pan" type="Sprite2D" parent="." unique_id=1736514310]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("9_pt7kt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1461867724]
+zoom = Vector2(1.1, 1.1)
+position_smoothing_enabled = true
+position_smoothing_speed = 25.0
+rotation_smoothing_enabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=311945104]
+stream = ExtResource("5_vnvfy")
+
+[node name="Control" type="Control" parent="." unique_id=1138176809]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_pt7kt")
+script = ExtResource("12_wk07p")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=881056044]
+position = Vector2(-400, -193.6)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_yiasc")
+
+[node name="Label" type="Label" parent="Control/Sprite2D" unique_id=1294372998]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -320.0
+offset_right = -704.0
+offset_bottom = -744.00006
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_7fd7j")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/Sprite2D" unique_id=1181579301]
+texture = ExtResource("14_3340a")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=647005219]
+z_index = -1
+layout_mode = 0
+offset_left = -528.0
+offset_top = -225.6
+offset_right = -144.0
+offset_bottom = -177.6
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control/ColorRect" unique_id=1988406325]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "/ 60315"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Control" unique_id=2094190535]
+custom_minimum_size = Vector2(154, 17)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -298.0
+offset_top = -241.6
+offset_right = 480.0
+offset_bottom = -264.6
+grow_horizontal = 2
+grow_vertical = 2
+text = "COMBO METER: 0"
+label_settings = SubResource("LabelSettings_xrivr")
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Control" unique_id=136153327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -298.0
+offset_top = -177.6
+offset_right = -197.0
+offset_bottom = -177.6
+grow_horizontal = 2
+grow_vertical = 2
+text = "COMBO TIME: 0"
+label_settings = SubResource("LabelSettings_xrivr")
+
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1176174584]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -424.0
+offset_top = -256.0
+offset_right = 392.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Button" type="Button" parent="Control/ColorRect2" unique_id=634004988]
+layout_mode = 0
+offset_top = 432.0
+offset_right = 856.0
+offset_bottom = 504.0
+text = "I UNDERSTAND"
+
+[node name="Label" type="Label" parent="Control/ColorRect2" unique_id=1858341319]
+custom_minimum_size = Vector2(856, 360)
+layout_mode = 0
+offset_top = 88.0
+offset_right = 856.0
+offset_bottom = 448.0
+text = "TO DEFEAT THE BOSS YOU NEED TO GET AS MUCH SPEED AS YOU CAN BEFORE HE GETS YOU.
+TO GET MORE SPEED YOU NEED TO HAVE MORE COMBO. "
+label_settings = SubResource("LabelSettings_b1lj4")
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="Control/ColorRect2" unique_id=1780059015]
+layout_mode = 0
+offset_top = -2.0
+offset_right = 856.0
+offset_bottom = 69.0
+text = "ATTENTION."
+label_settings = SubResource("LabelSettings_13qdw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=600819896]
+collision_layer = 8
+collision_mask = 19
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=133142817]
+position = Vector2(0, 17)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=2101240868]
+stream = ExtResource("15_6vswv")
+
+[connection signal="pressed" from="Control/ColorRect2/Button" to="Control" method="_on_button_pressed"]

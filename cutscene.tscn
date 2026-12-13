@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bb61f6ax57ps6"]
+
+[ext_resource type="Script" uid="uid://b4bfub0lotneh" path="res://cutscene.gd" id="1_8vcau"]
+[ext_resource type="Texture2D" uid="uid://bv4c3muegh0qp" path="res://iimages/dead.png" id="1_ye7fo"]
+[ext_resource type="Texture2D" uid="uid://d28psw6nm26fv" path="res://iimages/jand.png" id="2_ix241"]
+[ext_resource type="AudioStream" uid="uid://d3gv2auio676a" path="res://freesound_community-concrete-footsteps-1-626e5.wav" id="4_bl24s"]
+
+[node name="Cutscene" type="Control" unique_id=140899010]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8vcau")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1305655866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=984158553]
+position = Vector2(606, 226)
+texture = ExtResource("1_ye7fo")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=185503058]
+visible = false
+position = Vector2(657, 208.99998)
+rotation = -0.34906584
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("2_ix241")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1965363726]
+stream = ExtResource("4_bl24s")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dwgnkuasvg680"]
+
+[ext_resource type="Texture2D" uid="uid://cfkjnrulqp1u6" path="res://iimages/Boss.png" id="1_0bnu1"]
+[ext_resource type="Script" uid="uid://btfmj5ftkuo57" path="res://boss.gd" id="1_6xxrv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(15.199999, 11.999999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xxrv"]
+size = Vector2(12.799999, 11.999999)
+
+[node name="Boss" type="CharacterBody2D" unique_id=1841655862]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_6xxrv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1892320116]
+position = Vector2(-23.999996, 56)
+scale = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1559556315]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_0bnu1")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1976693080]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=784208270]
+position = Vector2(-40, 56)
+scale = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_6xxrv")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

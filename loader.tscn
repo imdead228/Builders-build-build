@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bxe4tmdppfagq"]
+
+[ext_resource type="FontFile" uid="uid://ci0ame7kkeieg" path="res://tecnico_bold.ttf" id="1_ejomr"]
+[ext_resource type="Script" uid="uid://c1mka3f7qns8w" path="res://loader.gd" id="1_hyeqr"]
+[ext_resource type="Texture2D" uid="uid://2h8rwrnoxhxy" path="res://iimages/tungdone.png" id="3_hfjkd"]
+
+[sub_resource type="Theme" id="Theme_hyeqr"]
+default_font = ExtResource("1_ejomr")
+
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font = ExtResource("1_ejomr")
+font_size = 66
+
+[sub_resource type="LabelSettings" id="LabelSettings_ejomr"]
+font_size = 50
+
+[node name="Loader" type="Control" unique_id=1392666084]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_hyeqr")
+script = ExtResource("1_hyeqr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=679959103]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=802965424]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 67.0
+text = "PLEASE WAIT"
+label_settings = SubResource("LabelSettings_xrivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=564575215]
+position = Vector2(576, 320)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_hfjkd")
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=191455937]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -320.0
+offset_right = -704.0
+offset_bottom = -744.00006
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_ejomr")
+horizontal_alignment = 1
+vertical_alignment = 1

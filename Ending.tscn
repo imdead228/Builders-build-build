@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://swxfmiwqpaao"]
+
+[ext_resource type="FontFile" uid="uid://ci0ame7kkeieg" path="res://tecnico_bold.ttf" id="1_yqk5q"]
+[ext_resource type="Script" uid="uid://bwy5basaarnue" path="res://ending.gd" id="2_jkr2r"]
+[ext_resource type="AudioStream" uid="uid://bnogni8d7pcdh" path="res://jk.wav" id="3_v0lf2"]
+[ext_resource type="Texture2D" uid="uid://burk7j5k20mpl" path="res://iimages/fdfdfdg.png" id="4_3v033"]
+
+[sub_resource type="Theme" id="Theme_4wtxd"]
+default_font = ExtResource("1_yqk5q")
+
+[sub_resource type="LabelSettings" id="LabelSettings_xrivr"]
+font_size = 66
+
+[node name="Ending" type="Control" unique_id=1622853228]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4wtxd")
+script = ExtResource("2_jkr2r")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1612566750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1034814064]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 17.0
+text = "THE END"
+label_settings = SubResource("LabelSettings_xrivr")
+
+[node name="Button" type="Button" parent="." unique_id=1693501395]
+layout_mode = 0
+offset_top = 576.0
+offset_right = 332.0
+offset_bottom = 643.0
+theme_override_font_sizes/font_size = 66
+text = "TRY AGAIN?"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2029918029]
+stream = ExtResource("3_v0lf2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2019499421]
+position = Vector2(800, 400)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_3v033")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
